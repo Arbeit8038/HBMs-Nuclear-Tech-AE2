@@ -396,6 +396,7 @@ public final class HBMSoundHandler {
     public static SoundEvent sectorSweep = register("music.recordsectorsweep");
     public static SoundEvent vortalCombat = register("music.recordvortalcombat");
     public static SoundEvent glass = register("music.transmission");
+    public static SoundEvent z2xhc3m = register("music.z2xhc3m");
 
     public static SoundEvent metalBlock = register("step.metalBlock");
 

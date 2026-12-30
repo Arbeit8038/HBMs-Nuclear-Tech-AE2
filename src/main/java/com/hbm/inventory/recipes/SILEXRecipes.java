@@ -35,6 +35,9 @@ public class SILEXRecipes {
 				.addOut(new ItemStack(ModItems.nugget_u238), 11)
 		);
 
+		recipes.put(new ComparableStack(ModItems.record_glass), new SILEXRecipe(1000, 1000, 4)
+				.addOut(new ItemStack(ModItems.record_z2xhc3m), 1) );
+
 		recipes.put(new ComparableStack(ModItems.ingot_pu_mix), new SILEXRecipe(900, 100, 2)
 				.addOut(new ItemStack(ModItems.nugget_pu239), 6)
 				.addOut(new ItemStack(ModItems.nugget_pu240), 3)

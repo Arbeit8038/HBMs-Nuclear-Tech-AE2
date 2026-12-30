@@ -2,10 +2,10 @@
 ***NOT TO BE CONFUSED WITH THE [***COMMUNITY EDITION CHANGELOG***](CHANGELOG.md)***
 
 > ### v0.6
-> Changed
-> * a lot of things
+> #### Changed
+> * mod info files and changed MC title screen
 >
-> ### Notes
+> #### Notes
 > * Completely restarted as things broke
 > * Changelog no longer shows paths to files, only a summary of whats been updated
 
@@ -17,7 +17,7 @@
 > * src/main/java/com/hbm/inventory/recipes/ExposureChamberRecipes.java
 > * src/main/java/com/hbm/tileentity/machine/TileEntityMachineExposureChamber.java
 >
-> ### Notes
+> #### Notes
 > * John stefantgesium
 
 ---
@@ -54,4 +54,4 @@
 > * src/main/resources/assets/hbm/textures/models/pheodoors/seal_door.png
 >
 > #### Notes
-> * Round two
+> * dont ask where version 3 is

@@ -92,6 +92,7 @@
 	"music.recordsectorsweep": {"category": "record", "sounds": [{"name": "hbm:music/recordsectorsweep", "stream": false}]},
 	"music.recordvortalcombat": {"category": "record", "sounds": [{"name": "hbm:music/recordvortalcombat", "stream": false}]},
 	"music.transmission": {"category": "record", "sounds": [{"name": "hbm:music/recordglass", "stream": false}]},
+    "music.z2xhc3m": {"category": "record", "sounds": [{"name": "hbm:music/recordz2xhc3m", "stream": false}]},
 
 	"weapon.tauShoot": {"category": "player", "sounds": [{"name": "hbm:weapon/taushoot", "stream": false}]},
 	"weapon.tauChargeLoop": {"category": "player", "sounds": [{"name": "hbm:weapon/tauchargeloop", "stream": false}]},
