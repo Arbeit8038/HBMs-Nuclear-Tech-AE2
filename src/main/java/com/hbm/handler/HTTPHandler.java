@@ -43,7 +43,7 @@ public class HTTPHandler {
     }
 
     private static void loadVersion() throws IOException {
-        URL github = new URL("https://raw.githubusercontent.com/Warfactory-Offical/Hbm-s-Nuclear-Tech-CE/refs/heads/master/gradle.properties");
+        URL github = new URL("https://raw.githubusercontent.com/Arbeit8038/HBMs-Nuclear-Tech-AE2/refs/heads/master/gradle.properties");
         MainRegistry.logger.info("Searching for new versions...");
 
         try (BufferedReader in = openReader(github)) {

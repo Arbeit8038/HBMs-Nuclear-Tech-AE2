@@ -1326,15 +1326,18 @@ public class ModEventHandler {
         if (event.player instanceof EntityPlayerMP player) {
 
             if (GeneralConfig.enableMOTD) {
-                player.sendMessage(new TextComponentString("Loaded world with Hbm's Nuclear Tech Mod " + Tags.VERSION + " for Minecraft 1.12.2!"));
+                player.sendMessage(new TextComponentString("Loaded world with Arbeit's Edition of HBM's Nuclear Tech Mod!"));
+                player.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Version " + Tags.VERSION));
+                // player.sendMessage(new TextComponentString(TextFormatting.BLUE + "Welcome back!"));
+
                 if (HTTPHandler.newVersion && GeneralConfig.changelog) {
-                    player.sendMessage(new TextComponentTranslation("chat.newver", HTTPHandler.versionNumber));
-                    player.sendMessage(new TextComponentString("Click ")
-                            .setStyle(new Style().setColor(TextFormatting.YELLOW))
-                            .appendSibling(new TextComponentString("[here]")
-                                    .setStyle(new Style().setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://modrinth.com/mod/ntm-ce/versions")).setUnderlined(Boolean.TRUE).setColor(TextFormatting.RED))
-                            ).appendSibling(new TextComponentString(" to download!").setStyle(new Style().setColor(TextFormatting.YELLOW)))
-                    );
+                    player.sendMessage(new TextComponentString(TextFormatting.GREEN + "New " + TextFormatting.YELLOW + "version " + TextFormatting.AQUA + HTTPHandler.versionNumber + TextFormatting.YELLOW + " is available"));
+                    TextComponentString here = new TextComponentString("here");
+                    here.setStyle(new Style().setColor(TextFormatting.AQUA).setUnderlined(true).setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://www.github.com/Arbeit8038/HBMs-Nuclear-Tech-AE2/releases")));
+                    TextComponentString msg = new TextComponentString(TextFormatting.YELLOW + "Click ");
+                    msg.appendSibling(here);
+                    msg.appendText(TextFormatting.YELLOW + " to download!");
+                    player.sendMessage(msg);
                 }
             }
 

@@ -15,10 +15,10 @@ public class HbmCoreModContainer extends DummyModContainer {
         ModMetadata meta = getMetadata();
         meta.modId = "hbmcore";
         meta.name = "NTMCore";
-        meta.description = "Hbm core mod";
+        meta.description = "HBM core mod";
         //versioning scheme = MAJOR.MINOR.PATCH
         meta.version = "1.12.2-4.0.1";
-        meta.authorList = Arrays.asList("Movblock","Leafia (CBR system)");
+        meta.authorList = Arrays.asList("Movblock","Leafia");
 	}
 
 	@Override
