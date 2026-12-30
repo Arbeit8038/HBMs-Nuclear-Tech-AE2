@@ -14,7 +14,7 @@ public class HbmCoreModContainer extends DummyModContainer {
 		super(new ModMetadata());
         ModMetadata meta = getMetadata();
         meta.modId = "hbmcore";
-        meta.name = "NTMCore";
+        meta.name = "HBM Core";
         meta.description = "HBM core mod";
         //versioning scheme = MAJOR.MINOR.PATCH
         meta.version = "1.12.2-4.0.1";

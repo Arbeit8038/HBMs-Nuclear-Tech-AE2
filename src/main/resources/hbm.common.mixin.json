@@ -17,7 +17,8 @@
     "MixinModelManager",
     "MixinNetHandlerPlayClient",
     "MixinStateImplementation",
-    "MixinTileEntitySpecialRenderer"
+    "MixinTileEntitySpecialRenderer",
+    "MixinGuiMainMenu"
   ],
   "mixins": [
     "MixinBlockLeaves",
