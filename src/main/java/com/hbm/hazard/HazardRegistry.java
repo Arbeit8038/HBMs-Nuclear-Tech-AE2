@@ -168,6 +168,18 @@ public class HazardRegistry {
 
 	public static void registerItems() {
 
+		//Most Fork items
+		HazardSystem.register(disc_harbinger, makeData(DIGAMMA, 0.06F));
+		HazardSystem.register(ingot_weidanium, makeData(RADIATION, 27F));
+		HazardSystem.register(nugget_weidanium, makeData(RADIATION, 3F));
+		HazardSystem.register(powder_weidanium, makeData(RADIATION, 81F));
+		HazardSystem.register(ingot_reiium, makeData(RADIATION, 90F));
+		HazardSystem.register(nugget_reiium, makeData(RADIATION, 10F));
+		HazardSystem.register(powder_reiium, makeData(RADIATION, 270F));
+		HazardSystem.register(ingot_stefantgesium, makeData(RADIATION, 450F));
+		HazardSystem.register(nugget_stefantgesium, makeData(RADIATION, 50F));
+		HazardSystem.register(powder_stefantgesium, makeData(RADIATION, 1350F));
+
 		HazardSystem.register(Items.GUNPOWDER, makeData(EXPLOSIVE, 1F));
 		HazardSystem.register(Blocks.TNT, makeData(EXPLOSIVE, 4F));
 		HazardSystem.register(Items.PUMPKIN_PIE, makeData(EXPLOSIVE, 1F));
