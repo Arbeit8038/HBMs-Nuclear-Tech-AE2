@@ -2684,11 +2684,11 @@ public class ModItems {
     public static final Item door_bunker = new ItemModDoor("door_bunker").setCreativeTab(MainRegistry.blockTab);
     public static final Item door_red = new ItemModDoor("door_red").setCreativeTab(null);
     //Music
-    public static final Item record_lc = new ItemModRecord("lc", HBMSoundHandler.lambdaCore, "record_lc").setCreativeTab(CreativeTabs.MISC);
-    public static final Item record_ss = new ItemModRecord("ss", HBMSoundHandler.sectorSweep, "record_ss").setCreativeTab(CreativeTabs.MISC);
-    public static final Item record_vc = new ItemModRecord("vc", HBMSoundHandler.vortalCombat, "record_vc").setCreativeTab(CreativeTabs.MISC);
-    public static final Item record_glass = new ItemModRecord("glass", HBMSoundHandler.glass, "record_glass").setCreativeTab(null);
-    public static final Item record_z2xhc3m = new ItemModRecord("z2xhc3m", HBMSoundHandler.z2xhc3m, "record_z2xhc3m").setCreativeTab(null);
+    public static final Item record_lc = new ItemRecord("lc", HBMSoundHandler.lambdaCore, "record_lc").setCreativeTab(CreativeTabs.MISC);
+    public static final Item record_ss = new ItemRecord("ss", HBMSoundHandler.sectorSweep, "record_ss").setCreativeTab(CreativeTabs.MISC);
+    public static final Item record_vc = new ItemRecord("vc", HBMSoundHandler.vortalCombat, "record_vc").setCreativeTab(CreativeTabs.MISC);
+    public static final Item record_glass = new ItemRecord("glass", HBMSoundHandler.glass, "record_glass").setCreativeTab(null);
+    public static final Item record_z2xhc3m = new ItemRecord("z2xhc3m", HBMSoundHandler.z2xhc3m, "record_z2xhc3m").setCreativeTab(null);
     //Weird items
     public static final Item flame_pony = new ItemCustomLore("flame_pony").setCreativeTab(MainRegistry.partsTab);
     public static final Item flame_conspiracy = new ItemCustomLore("flame_conspiracy").setCreativeTab(MainRegistry.partsTab);

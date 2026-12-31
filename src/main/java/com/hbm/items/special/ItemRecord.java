@@ -1,6 +1,7 @@
 package com.hbm.items.special;
 
 import com.hbm.items.ModItems;
+import com.hbm.lib.ModDamageSource;
 import net.minecraft.block.BlockJukebox;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -11,12 +12,10 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
@@ -38,18 +37,13 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber(modid = "hbm")
-public class ItemModRecord extends ItemRecord {
+public class ItemRecord extends net.minecraft.item.ItemRecord {
 
-	private static final Map<String, ItemModRecord> modRecords = new HashMap<String, ItemModRecord>();
+	private static final Map<String, ItemRecord> modRecords = new HashMap<String, ItemRecord>();
 	public final String recordName;
 
 	private static final double KILL_TIME_SECONDS = 37.5;
 	private static final int KILL_TICKS = (int) Math.round(KILL_TIME_SECONDS * 20.0);
-
-	public static final DamageSource Z2XH3M_DAMAGE = new DamageSource("hbm.z2xhc3m")
-			.setDamageBypassesArmor()
-			.setDamageIsAbsolute()
-		    .setDamageAllowedInCreativeMode();
 
 	private static class ActiveTrack {
 		final int dim;
@@ -67,7 +61,7 @@ public class ItemModRecord extends ItemRecord {
 
 	private static final Map<BlockPos, ActiveTrack> ACTIVE_TRACKS = new ConcurrentHashMap<>();
 
-	public ItemModRecord(String p_i46742_1_, SoundEvent soundIn, String name) {
+	public ItemRecord(String p_i46742_1_, SoundEvent soundIn, String name) {
 		super(p_i46742_1_, soundIn);
 		this.setTranslationKey(name);
 		this.setRegistryName(name);
@@ -138,7 +132,7 @@ public class ItemModRecord extends ItemRecord {
 				it.remove();
 				EntityPlayerMP player = server.getPlayerList().getPlayerByUUID(track.playerUUID);
 				if (player != null && player.isEntityAlive() && !player.isCreative() && !player.isSpectator()) {
-					player.attackEntityFrom(Z2XH3M_DAMAGE, Float.MAX_VALUE);
+					player.attackEntityFrom(ModDamageSource.z2xhc3m, Float.MAX_VALUE);
 				}
 			}
 		}
