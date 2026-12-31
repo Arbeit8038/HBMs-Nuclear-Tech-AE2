@@ -26,6 +26,7 @@ public class DFCRecipes {
 
     public static void register() {
         DFCRecipes.setRecipe(10000000L, ModItems.billet_polonium, new ItemStack(ModItems.billet_yharonite));
+        DFCRecipes.setRecipe(7500000L, ModItems.record_z2xhc3m, new ItemStack(ModItems.disc_harbinger));
     }
 
     public static void setRecipe(long requiredFlux, ItemStack in, ItemStack out) {

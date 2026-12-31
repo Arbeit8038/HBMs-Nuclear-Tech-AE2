@@ -2,6 +2,9 @@
 ***NOT TO BE CONFUSED WITH THE [***COMMUNITY EDITION CHANGELOG***](CHANGELOG.md)***
 
 > ### v0.6
+> #### Added
+> * New music disc
+> 
 > #### Changed
 > * mod info files and changed MC title screen
 >

@@ -6091,6 +6091,9 @@ item.wrench_flipped.name=Blade on a Wrench
 item.xanax.desc=Removes 500mDRX
 item.xanax.name=NAXA Anti-Digamma Medication
 item.zirconium_legs.name=Zirconium Pants
+# Most fork items below
+item.disc_harbinger.name=§cHarbinger Disc
+# Most fork items aboce
 itemGroup.tabBlocks=NTM Ores and Blocks
 itemGroup.tabConsumable=NTM Consumables and Gear
 itemGroup.tabControl=NTM Machine Items and Fuel

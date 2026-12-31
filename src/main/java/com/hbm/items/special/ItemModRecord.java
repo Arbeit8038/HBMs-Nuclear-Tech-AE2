@@ -48,7 +48,8 @@ public class ItemModRecord extends ItemRecord {
 
 	public static final DamageSource Z2XH3M_DAMAGE = new DamageSource("hbm.z2xhc3m")
 			.setDamageBypassesArmor()
-			.setDamageIsAbsolute();
+			.setDamageIsAbsolute()
+		    .setDamageAllowedInCreativeMode();
 
 	private static class ActiveTrack {
 		final int dim;
