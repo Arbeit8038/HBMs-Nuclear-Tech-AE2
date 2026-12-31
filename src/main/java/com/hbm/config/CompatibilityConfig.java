@@ -52,7 +52,7 @@ public class CompatibilityConfig {
 	public static HashMap<Integer, Integer> australiumSpawn;
 	public static HashMap<Integer, Integer> verticiumSpawn;
 	public static HashMap<Integer, Integer> unobtainiumSpawn;
-	public static HashMap<Integer, Integer> daffergonSpawn;
+	public static HashMap<Integer, Integer> stefantgesiumSpawn;
 	
 	public static HashMap<Integer, Integer> netherUraniumSpawn;
 	public static HashMap<Integer, Integer> netherTungstenSpawn;
@@ -230,7 +230,7 @@ public class CompatibilityConfig {
 		australiumSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.27_australiumSpawnRate", "Amount of australium ore veins per chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "-31:1" }, ":");
 		verticiumSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.28_verticiumSpawnRate", "Amount of verticium ore veins per chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "-30:1" }, ":");
 		unobtainiumSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.29_unobtainiumSpawnRate", "Amount of unobtainium ore veins per chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "-28:1" }, ":");
-		daffergonSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.30_daffergonSpawnRate", "Amount of daffergon ore veins per chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "-30:1" }, ":");
+		stefantgesiumSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.30_stefantgesiumSpawnRate", "Amount of stefantgesium ore veins per chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "-30:1" }, ":");
 		
 		bedrockOilSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.31_bedrockOilSpawnRate", "Spawn bedrock oil every nTH chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "0:200", "-6:200" }, ":");
 		alexandriteSpawn = CommonConfig.createConfigHashMap(config, CommonConfig.CATEGORY_ORES, "01.32_alexandriteSpawnRate", "Spawns an alexandrite vein every nTH chunk - <dimID:amount> (Int:Int)", Integer.class, Integer.class, new String[]{ "0:100" }, ":");

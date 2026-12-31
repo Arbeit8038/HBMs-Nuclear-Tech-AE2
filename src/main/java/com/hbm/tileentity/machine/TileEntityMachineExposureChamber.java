@@ -136,7 +136,7 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
             if (inventory.getStackInSlot(1).isEmpty() && !inventory.getStackInSlot(0).isEmpty() && !inventory.getStackInSlot(3).isEmpty() && this.savedParticles <= 0) {
                 ExposureChamberRecipe recipe = this.getRecipe(inventory.getStackInSlot(0), inventory.getStackInSlot(3));
 
-                if (recipe != null) {
+                if (recipe != null && maxParticles >= recipe.particleCost) {
 
                     ItemStack container = inventory.getStackInSlot(0).getItem().getContainerItem(inventory.getStackInSlot(0));
 
@@ -162,21 +162,27 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
                 }
             }
 
-            if (!inventory.getStackInSlot(1).isEmpty() && this.savedParticles > 0 && this.power >= this.consumption) {
+            if (!inventory.getStackInSlot(1).isEmpty() && this.savedParticles > 0) {
                 ExposureChamberRecipe recipe = this.getRecipe(inventory.getStackInSlot(1), inventory.getStackInSlot(3));
 
-                if (recipe != null && inventory.insertItem(4, recipe.output, true).isEmpty()) {
-                    this.progress++;
-                    this.power -= this.consumption;
-                    this.isOn = true;
-
-                    if (this.progress >= this.processTime) {
+                if (recipe != null) {
+                    if (this.savedParticles < recipe.particleCost) {
+                        //this.savedParticles = 0; // this dumps miniparticles
                         this.progress = 0;
-                        this.savedParticles--;
-                        this.inventory.extractItem(3, 1, false);
-                        this.inventory.insertItem(4, recipe.output.copy(), false);
-                    }
+                    } else if (this.power >= this.consumption && inventory.insertItem(4, recipe.output, true).isEmpty()) {
+                        this.progress++;
+                        this.power -= this.consumption;
+                        this.isOn = true;
 
+                        if (this.progress >= this.processTime) {
+                            this.progress = 0;
+                            this.savedParticles -= recipe.particleCost;
+                            this.inventory.extractItem(3, 1, false);
+                            this.inventory.insertItem(4, recipe.output.copy(), false);
+                        }
+                    } else {
+                        this.progress = 0;
+                    }
                 } else {
                     this.progress = 0;
                 }
@@ -187,7 +193,6 @@ public class TileEntityMachineExposureChamber extends TileEntityMachineBase impl
             if (this.savedParticles <= 0) {
                 this.inventory.setStackInSlot(1, ItemStack.EMPTY);
             }
-
             this.networkPackNT(50);
         } else {
 

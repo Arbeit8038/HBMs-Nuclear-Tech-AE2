@@ -153,6 +153,16 @@ public class CraftingManager {
 		addRecipeAuto(new ItemStack(ModItems.plate_polymer, 4), "BB", 'B', "ingotBrick" );
 		addRecipeAuto(new ItemStack(ModItems.plate_polymer, 4), "BB", 'B', "ingotNetherBrick" );
 
+		//Most Fork recipies
+		addRecipeAuto(new ItemStack(ModItems.ingot_australium_lesser, 1), "###", "###", "###", '#', new ItemStack(ModItems.nugget_australium_lesser));
+		addShapelessAuto(new ItemStack(ModItems.nugget_australium_lesser, 9), ModItems.ingot_australium_lesser);
+		addShapelessAuto(new ItemStack(ModItems.ingot_australium_lesser, 2), ModItems.billet_australium_lesser, ModItems.billet_australium_lesser, ModItems.billet_australium_lesser);
+		addShapelessAuto(new ItemStack(ModItems.billet_australium_lesser, 3), ModItems.ingot_australium_lesser, ModItems.ingot_australium_lesser);
+		addRecipeAuto(new ItemStack(ModItems.ingot_australium_greater, 1), "###", "###", "###", '#', new ItemStack(ModItems.nugget_australium_greater));
+		addShapelessAuto(new ItemStack(ModItems.nugget_australium_greater, 9), ModItems.ingot_australium_greater);
+		addShapelessAuto(new ItemStack(ModItems.ingot_australium_greater, 2), ModItems.billet_australium_greater, ModItems.billet_australium_greater, ModItems.billet_australium_greater);
+		addShapelessAuto(new ItemStack(ModItems.billet_australium_greater, 3), ModItems.ingot_australium_greater, ModItems.ingot_australium_greater);
+
 		addRecipeAuto(DictFrame.fromOne(ModItems.circuit, EnumCircuitType.VACUUM_TUBE), "G", "W", "I", 'G', KEY_ANYPANE, 'W', W.wireFine(), 'I', ModItems.plate_polymer );
 		addRecipeAuto(DictFrame.fromOne(ModItems.circuit, EnumCircuitType.VACUUM_TUBE), "G", "W", "I", 'G', KEY_ANYPANE, 'W', CARBON.wireFine(), 'I', ModItems.plate_polymer );
 		addRecipeAuto(DictFrame.fromOne(ModItems.circuit, EnumCircuitType.NUMITRON, 3), "G", "W", "I", 'G', KEY_ANYPANE, 'W', ModItems.coil_tungsten, 'I', CU.plate() );

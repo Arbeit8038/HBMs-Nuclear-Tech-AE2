@@ -83,8 +83,8 @@ public class ModItems {
     public static final Item digamma_diagnostic = new ItemDigammaDiagnostic("digamma_diagnostic").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
     public static final Item lung_diagnostic = new ItemLungDiagnostic("lung_diagnostic").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
 
-    //Fork items
-    public static final Item disc_harbinger = new ItemBase("disc_harbinger");
+    //Some Fork items
+    public static final Item disc_harbinger = new ItemBase("disc_harbinger").setCreativeTab(null);
 
     //Tools
     public static final Item screwdriver = new ItemTooling(ToolType.SCREWDRIVER, 100, "screwdriver");
@@ -882,9 +882,11 @@ public class ModItems {
     public static final Item ingot_reiium = new ItemCustomLore("ingot_reiium").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_weidanium = new ItemCustomLore("ingot_weidanium").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_australium = new ItemCustomLore("ingot_australium").setCreativeTab(MainRegistry.partsTab);
+    public static final Item ingot_australium_lesser = new ItemCustomLore("ingot_australium_lesser").setCreativeTab(MainRegistry.partsTab);
+    public static final Item ingot_australium_greater = new ItemCustomLore("ingot_australium_greater").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_verticium = new ItemCustomLore("ingot_verticium").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_unobtainium = new ItemCustomLore("ingot_unobtainium").setCreativeTab(MainRegistry.partsTab);
-    public static final Item ingot_daffergon = new ItemCustomLore("ingot_daffergon").setCreativeTab(MainRegistry.partsTab);
+    public static final Item ingot_stefantgesium = new ItemCustomLore("ingot_stefantgesium").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_steel_dusted = new ItemHotDusted(200, "ingot_steel_dusted").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_chainsteel = new ItemHot(100, "ingot_chainsteel").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_meteorite = new ItemHot(200, "ingot_meteorite").setCreativeTab(MainRegistry.partsTab);
@@ -1006,7 +1008,7 @@ public class ModItems {
     public static final Item nugget_unobtainium = new ItemCustomLore("nugget_unobtainium").setCreativeTab(MainRegistry.partsTab);
     public static final Item nugget_unobtainium_lesser = new ItemCustomLore("nugget_unobtainium_lesser").setCreativeTab(MainRegistry.partsTab);
     public static final Item nugget_unobtainium_greater = new ItemCustomLore("nugget_unobtainium_greater").setCreativeTab(MainRegistry.partsTab);
-    public static final Item nugget_daffergon = new ItemCustomLore("nugget_daffergon").setCreativeTab(MainRegistry.partsTab);
+    public static final Item nugget_stefantgesium = new ItemCustomLore("nugget_stefantgesium").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_mercury = new ItemCustomLore("nugget_mercury").setCreativeTab(MainRegistry.partsTab);
     public static final Item nugget_mercury = new ItemCustomLore("nugget_mercury_tiny").setCreativeTab(MainRegistry.partsTab);
     public static final Item bottle_mercury = new ItemCustomLore("bottle_mercury").setContainerItem(Items.GLASS_BOTTLE).setCreativeTab(MainRegistry.partsTab);
@@ -1077,7 +1079,7 @@ public class ModItems {
     public static final Item powder_australium = new ItemCustomLore("powder_australium").setCreativeTab(MainRegistry.partsTab);
     public static final Item powder_verticium = new ItemCustomLore("powder_verticium").setCreativeTab(MainRegistry.partsTab);
     public static final Item powder_unobtainium = new ItemCustomLore("powder_unobtainium").setCreativeTab(MainRegistry.partsTab);
-    public static final Item powder_daffergon = new ItemCustomLore("powder_daffergon").setCreativeTab(MainRegistry.partsTab);
+    public static final Item powder_stefantgesium = new ItemCustomLore("powder_stefantgesium").setCreativeTab(MainRegistry.partsTab);
     public static final Item powder_strontium = new ItemBase("powder_strontium").setCreativeTab(MainRegistry.partsTab);
     public static final Item powder_cobalt = new ItemCustomLore("powder_cobalt").setCreativeTab(MainRegistry.partsTab);
     public static final Item powder_cobalt_tiny = new ItemCustomLore("powder_cobalt_tiny").setCreativeTab(MainRegistry.partsTab);

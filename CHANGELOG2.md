@@ -4,9 +4,19 @@
 > ### v0.6
 > #### Added
 > * New music disc
+> * New disc useful in endgame
+> * Ingot forms for Lesser & Greater Australium
+> * Recipes for said ingots
+> * Stefantgesium
+> * Recipes for previously soft-removed elements
+> * Radiation values for new items
+> 
+> #### Removed
+> * Daffergon
 > 
 > #### Changed
 > * mod info files and changed MC title screen
+> * Exposure Chamber
 >
 > #### Notes
 > * Completely restarted as things broke

@@ -35,14 +35,16 @@ public class ExposureChamberRecipes extends SerializableRecipe {
 
         for (ExposureChamberRecipe recipe : ExposureChamberRecipes.recipes) {
 
-            Object[] array = new Object[2];
+            int craftsPerCapsule = Math.max(1, 8 / Math.max(1, recipe.particleCost));
 
+            Object[] array = new Object[2];
             array[1] = recipe.particle;
             AStack stack = recipe.ingredient.copy();
-            stack.stacksize = 8;
+            stack.stacksize = craftsPerCapsule;
             array[0] = stack;
+
             ItemStack output = recipe.output.copy();
-            output.setCount(8);
+            output.setCount(recipe.output.getCount() * craftsPerCapsule);
 
             recipes.put(array, output);
         }
@@ -51,18 +53,19 @@ public class ExposureChamberRecipes extends SerializableRecipe {
     }
 
     @Override
-    public void registerDefaults() {
-        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_higgs), new OreDictStack(U.ingot()),
-                new ItemStack(ModItems.ingot_schraranium)));
-        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_higgs), new OreDictStack(U238.ingot()),
-                new ItemStack(ModItems.ingot_schrabidium)));
-        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_dark), new OreDictStack(PU.ingot()),
-                new ItemStack(ModItems.ingot_euphemium)));
+    public void registerDefaults() { //Must be even!
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_higgs), new OreDictStack(U.ingot()), new ItemStack(ModItems.ingot_schraranium), 1));
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_higgs), new OreDictStack(U238.ingot()), new ItemStack(ModItems.ingot_schrabidium), 2));
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_dark), new OreDictStack(PU.ingot()), new ItemStack(ModItems.ingot_euphemium), 2));
         if(GeneralConfig.enableExpensiveMode) {
-            recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_sparkticle), new ComparableStack(ModItems.item_expensive, 1, ItemEnums.EnumExpensiveType.DEGENERATE_MATTER), new ItemStack(ModItems.ingot_dineutronium)));
+            recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_sparkticle), new ComparableStack(ModItems.item_expensive, 1, ItemEnums.EnumExpensiveType.DEGENERATE_MATTER), new ItemStack(ModItems.ingot_dineutronium), 4));
         } else {
-            recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_sparkticle), new OreDictStack(SBD.ingot()), new ItemStack(ModItems.ingot_dineutronium)));
+            recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_sparkticle), new OreDictStack(SBD.ingot()), new ItemStack(ModItems.ingot_dineutronium), 4));
         }
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_tachyon), new ComparableStack(ModItems.ingot_australium_lesser), new ItemStack(ModItems.ingot_verticium), 1));
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_muon), new ComparableStack(ModItems.ingot_australium_greater), new ItemStack(ModItems.ingot_weidanium), 1));
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_aschrab), new ComparableStack(ModItems.ingot_weidanium), new ItemStack(ModItems.ingot_reiium), 2));
+        recipes.add(new ExposureChamberRecipe(new ComparableStack(ModItems.particle_strange), new ComparableStack(ModItems.ingot_reiium), new ItemStack(ModItems.ingot_stefantgesium), 4));
     }
 
     @Override
@@ -88,8 +91,9 @@ public class ExposureChamberRecipes extends SerializableRecipe {
         AStack particle = readAStack(obj.get("particle").getAsJsonArray());
         AStack ingredient = readAStack(obj.get("ingredient").getAsJsonArray());
         ItemStack output = readItemStack(obj.get("output").getAsJsonArray());
+        int cost = obj.has("cost") ? obj.get("cost").getAsInt() : 1;
 
-        ExposureChamberRecipe rec = new ExposureChamberRecipe(particle, ingredient, output);
+        ExposureChamberRecipe rec = new ExposureChamberRecipe(particle, ingredient, output, cost);
         recipes.add(rec);
     }
 
@@ -103,6 +107,8 @@ public class ExposureChamberRecipes extends SerializableRecipe {
         writeAStack(recipe.ingredient, writer);
         writer.name("output");
         writeItemStack(recipe.output, writer);
+        writer.name("cost");
+        writer.value(recipe.particleCost);
     }
 
     public static class ExposureChamberRecipe {
@@ -110,11 +116,17 @@ public class ExposureChamberRecipes extends SerializableRecipe {
         public AStack particle;
         public AStack ingredient;
         public ItemStack output;
+        public int particleCost;
 
         public ExposureChamberRecipe(AStack particle, AStack ingredient, ItemStack output) {
+            this(particle, ingredient, output, 1);
+        }
+
+        public ExposureChamberRecipe(AStack particle, AStack ingredient, ItemStack output, int particleCost) {
             this.particle = particle;
             this.ingredient = ingredient;
             this.output = output;
+            this.particleCost = particleCost;
         }
     }
 }
