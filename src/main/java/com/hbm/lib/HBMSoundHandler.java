@@ -11,6 +11,7 @@ public final class HBMSoundHandler {
 
     public static final Object2ObjectLinkedOpenHashMap<ResourceLocation, SoundEvent> ALL_SOUNDS = new Object2ObjectLinkedOpenHashMap<>();
 
+    public static SoundEvent silent;
     public static SoundEvent fel;
     public static SoundEvent fensuHum;
     public static SoundEvent hephaestusRunning;
@@ -415,6 +416,7 @@ public final class HBMSoundHandler {
      */
     public static void init() {
 
+        silent = register("misc.silent");
         explosionSmallNear = register("weapon.explosion_small_near");
         explosionSmallFar = register("weapon.explosion_small_far");
         explosionLargeNear = register("weapon.explosion_large_near");

@@ -13,5 +13,6 @@ public class ModSoundTypes {
         if(type == ModSoundType.SubType.BREAK) in -= 0.15F;
         return in + rand.nextFloat() * 0.2F;
     });
-    public static final ModSoundType silent = ModSoundType.placeBreakStep(SoundEvents.BLOCK_STONE_PLACE, SoundEvents.BLOCK_STONE_BREAK, SoundEvents.BLOCK_STONE_STEP, 0.0F, 1.0F);
+    public static final ModSoundType silent = ModSoundType.placeBreakStep(HBMSoundHandler.silent, HBMSoundHandler.silent, HBMSoundHandler.silent, 0.0F, 1.0F);
+    // ^ is now actually silent
 }

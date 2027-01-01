@@ -10,6 +10,7 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.DamageSource;
@@ -25,6 +26,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.IChunkGenerator;
+import net.minecraftforge.client.IRenderHandler;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.util.Constants;
@@ -59,13 +61,10 @@ public class DimShadowRealm {
     public static void sendToShadowRealm(EntityPlayerMP player) {
         if (player.dimension == DIM_ID) return;
 
-        // Saves inventory
         NBTTagCompound persisted = getPersistedNBT(player);
         NBTTagCompound backup = new NBTTagCompound();
 
-        NBTTagList invList = new NBTTagList();
-        player.inventory.writeToNBT(invList);
-        backup.setTag("Inventory", invList);
+        backup.setTag("Inventory", saveFullInventory(player));
 
         backup.setInteger("ExpLevel", player.experienceLevel);
         backup.setFloat("ExpProgress", player.experience);
@@ -93,7 +92,36 @@ public class DimShadowRealm {
 
         applyHalfHeart(player);
 
-        player.changeDimension(DIM_ID, new BlankTeleporter(player.getServer().getWorld(DIM_ID), 0.5D, 256.0D, 0.5D));
+        player.changeDimension(DIM_ID, new BlankTeleporter(player.getServer().getWorld(DIM_ID), DIM_ID, 2.0D, DIM_ID));
+    }
+
+    private static NBTTagList saveFullInventory(EntityPlayer player) {
+        NBTTagList list = new NBTTagList();
+        for (int slot = 0; slot < player.inventory.getSizeInventory(); slot++) {
+            ItemStack stack = player.inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                NBTTagCompound entry = new NBTTagCompound();
+                entry.setInteger("Slot", slot);
+                stack.copy().writeToNBT(entry);
+                list.appendTag(entry);
+            }
+        }
+        return list;
+    }
+
+    private static void restoreFullInventory(EntityPlayer player, NBTTagList list) {
+        player.inventory.clear();
+        for (int i = 0; i < list.tagCount(); i++) {
+            NBTTagCompound entry = list.getCompoundTagAt(i);
+            int slot = entry.getInteger("Slot");
+            ItemStack restored = new ItemStack(entry);
+            if (slot >= 0 && slot < player.inventory.getSizeInventory()) {
+                player.inventory.setInventorySlotContents(slot, restored);
+            } else {
+                player.inventory.addItemStackToInventory(restored);
+            }
+        }
+        player.inventoryContainer.detectAndSendChanges();
     }
 
     @SubscribeEvent
@@ -174,9 +202,7 @@ public class DimShadowRealm {
 
         removeHalfHeart(player);
 
-        player.inventory.clear();
-        player.inventory.readFromNBT(backup.getTagList("Inventory", Constants.NBT.TAG_COMPOUND));
-        player.inventoryContainer.detectAndSendChanges();
+        restoreFullInventory(player, backup.getTagList("Inventory", Constants.NBT.TAG_COMPOUND));
 
         player.experienceLevel = backup.getInteger("ExpLevel");
         player.experience = backup.getFloat("ExpProgress");
@@ -249,6 +275,35 @@ public class DimShadowRealm {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
+        public IRenderHandler getSkyRenderer() {
+            if (super.getSkyRenderer() == null) {
+                this.setSkyRenderer(new com.hbm.render.misc.SkyboxShadowRealm());
+            }
+            return super.getSkyRenderer();
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IRenderHandler getCloudRenderer() {
+            if (super.getCloudRenderer() == null) {
+                this.setCloudRenderer(new IRenderHandler() {
+                    @Override
+                    public void render(float partialTicks, net.minecraft.client.multiplayer.WorldClient world, net.minecraft.client.Minecraft mc) {
+                        // disables clouds
+                    }
+                });
+            }
+            return super.getCloudRenderer();
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public net.minecraft.util.math.Vec3d getFogColor(float celestialAngle, float partialTicks) {
+            return new net.minecraft.util.math.Vec3d(0.0D, 0.0D, 0.0D);
+        }
+
+        @Override
         public boolean canRespawnHere() {
             return false;
         }
@@ -260,7 +315,7 @@ public class DimShadowRealm {
 
         @Override
         public float calculateCelestialAngle(long worldTime, float partialTicks) {
-            return 0.5F; //midnight
+            return 0.5F;
         }
 
         @Override
@@ -270,6 +325,7 @@ public class DimShadowRealm {
             return null;
         }
     }
+
 
     public static class ChunkGeneratorShadowRealm implements IChunkGenerator {
         private final World world;
@@ -284,16 +340,13 @@ public class DimShadowRealm {
             IBlockState abyssState = ModBlocks.abyss.getDefaultState();
             for (int bx = 0; bx < 16; bx++) {
                 for (int bz = 0; bz < 16; bz++) {
-                    for (int by = 0; by < 256; by++) {
-                        primer.setBlockState(bx, by, bz, abyssState);
-                    }
+                    primer.setBlockState(bx, 0, bz, abyssState);
                 }
             }
             Chunk chunk = new Chunk(this.world, primer, x, z);
             chunk.generateSkylightMap();
             return chunk;
         }
-
 
         @Override
         public void populate(int x, int z) {}

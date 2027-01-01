@@ -1,4 +1,5 @@
 {
+    "misc.silent": {"category": "block", "sounds":  []},
 	"misc.nullTau": {"category": "player", "sounds": [{"name": "hbm:misc/null", "stream": false}]},
 	"misc.nullChopper": {"category": "player", "sounds": [{"name": "hbm:misc/null", "stream": false}]},
 	"misc.nullCrashing": {"category": "player", "sounds": [{"name": "hbm:misc/null", "stream": false}]},
