@@ -1226,6 +1226,7 @@ death.attack.tau=%1$s was riddeled by %2$s using negatively charged tauons
 death.attack.tauBlast=%1$s charged the XVL1456 for too long and was blown into pieces
 death.attack.teleporter=%1$s was teleported into nothingness
 death.attack.hbm.z2xhc3m=%1$s listened too closely
+death.attack.hbm.shadow_realm_exit=%1$s clawed their way out of the abyss
 death.sedna.electric.attacker=%1$s was fried by %2$s.
 death.sedna.electric=%1$s was fried.
 death.sedna.explosive.attacker=%1$s was blown up by %2$s.

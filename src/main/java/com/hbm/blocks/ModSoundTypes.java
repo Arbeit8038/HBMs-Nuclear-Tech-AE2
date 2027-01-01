@@ -2,6 +2,7 @@ package com.hbm.blocks;
 
 import com.hbm.lib.HBMSoundHandler;
 import net.minecraft.block.SoundType;
+import net.minecraft.init.SoundEvents;
 
 import java.util.Random;
 
@@ -12,4 +13,5 @@ public class ModSoundTypes {
         if(type == ModSoundType.SubType.BREAK) in -= 0.15F;
         return in + rand.nextFloat() * 0.2F;
     });
+    public static final ModSoundType silent = ModSoundType.placeBreakStep(SoundEvents.BLOCK_STONE_PLACE, SoundEvents.BLOCK_STONE_BREAK, SoundEvents.BLOCK_STONE_STEP, 0.0F, 1.0F);
 }

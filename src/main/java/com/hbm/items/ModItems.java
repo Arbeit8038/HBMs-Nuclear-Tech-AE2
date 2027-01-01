@@ -84,7 +84,7 @@ public class ModItems {
     public static final Item lung_diagnostic = new ItemLungDiagnostic("lung_diagnostic").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
 
     //Some Fork items
-    public static final Item disc_harbinger = new ItemBase("disc_harbinger").setCreativeTab(null);
+    public static final Item disc_harbinger = new ItemBase("disc_harbinger").setMaxStackSize(1).setCreativeTab(null);
 
     //Tools
     public static final Item screwdriver = new ItemTooling(ToolType.SCREWDRIVER, 100, "screwdriver");

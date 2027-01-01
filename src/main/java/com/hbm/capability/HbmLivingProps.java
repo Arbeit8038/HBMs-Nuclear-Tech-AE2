@@ -3,6 +3,7 @@ package com.hbm.capability;
 import com.hbm.capability.HbmLivingCapability.IEntityHbmProps;
 import com.hbm.config.RadiationConfig;
 import com.hbm.config.ServerConfig;
+import com.hbm.handler.DimShadowRealm;
 import com.hbm.handler.threading.PacketThreading;
 import com.hbm.lib.ModDamageSource;
 import com.hbm.main.AdvancementManager;
@@ -116,16 +117,20 @@ public class HbmLivingProps {
         }
 
         if ((entity.getMaxHealth() <= 0 || digamma >= 10.0D) && entity.isEntityAlive()) {
-            entity.setAbsorptionAmount(0);
-            entity.attackEntityFrom(ModDamageSource.digamma, 5000000F);
-            entity.setHealth(0);
-            entity.onDeath(ModDamageSource.digamma);
-
             NBTTagCompound data = new NBTTagCompound();
             data.setInteger("count", 50);
             data.setInteger("block", Block.getIdFromBlock(Blocks.SOUL_SAND));
             data.setInteger("entity", entity.getEntityId());
             PacketThreading.createAllAroundThreadedPacket(new AuxParticlePacketNT(HbmEffectNT.Sweat, data, 0, 0, 0), new TargetPoint(entity.dimension, entity.posX, entity.posY, entity.posZ, 50));
+
+            if (entity instanceof EntityPlayerMP player && player.dimension != DimShadowRealm.DIM_ID && digamma >= 10.0D) {
+                DimShadowRealm.sendToShadowRealm(player);
+            } else {
+                entity.setAbsorptionAmount(0);
+                entity.attackEntityFrom(ModDamageSource.digamma, 5000000F);
+                entity.setHealth(0);
+                entity.onDeath(ModDamageSource.digamma);
+            }
         }
 
         if (entity instanceof EntityPlayer) {

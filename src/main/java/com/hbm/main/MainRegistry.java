@@ -253,6 +253,7 @@ public class MainRegistry {
 
         StockNodesRegister.register();
 
+        DimShadowRealm.registerDimension(); //hopefulyl this doesn't cause timing issues
 
         MaterialRegistry.initFixMaterials();
         AutoRegistry.registerTileEntities();
