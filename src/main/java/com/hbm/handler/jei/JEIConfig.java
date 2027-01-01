@@ -506,7 +506,7 @@ public class JEIConfig implements IModPlugin {
         blacklist.addIngredientToBlacklist(new ItemStack(ModBlocks.dummy_port_launch_table));
         blacklist.addIngredientToBlacklist(new ItemStack(ModBlocks.dummy_plate_cargo));
         blacklist.addIngredientToBlacklist(new ItemStack(ModBlocks.dummy_block_silo_hatch));
-        //blacklist.addIngredientToBlacklist(new ItemStack(ModBlocks.abyss));
+        blacklist.addIngredientToBlacklist(new ItemStack(ModBlocks.abyss));
 
 
         for (Item item : ModItems.ALL_ITEMS) {

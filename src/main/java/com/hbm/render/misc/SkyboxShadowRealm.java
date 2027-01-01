@@ -17,12 +17,12 @@ import org.lwjgl.opengl.GL11;
 public class SkyboxShadowRealm extends IRenderHandler {
 
     private static final ResourceLocation[] SKYBOX_TEXTURES = new ResourceLocation[] {
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_0.png"), // Down
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_1.png"), // North
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_2.png"), // South
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_3.png"), // Up
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_4.png"), // East
-            new ResourceLocation("hbm", "textures/environment/shadow_sky_5.png")  // West
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/0.png"), // Down
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/1.png"), // North
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/2.png"), // South
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/3.png"), // Up
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/4.png"), // East
+            new ResourceLocation("hbm", "textures/misc/shadow_realm_skybox/5.png")  // West
     };
 
     @Override
